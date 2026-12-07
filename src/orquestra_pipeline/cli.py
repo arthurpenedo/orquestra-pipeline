@@ -32,6 +32,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.csv and not Path(args.csv).is_file():
         print(f"CSV não encontrado: {args.csv}", file=sys.stderr)
         return 2
+    try:  # o DuckDB não cria a pasta do arquivo; --db sem pasta ou dentro de um arquivo vira erro curto
+        Path(args.db).parent.mkdir(parents=True, exist_ok=True)
+    except OSError as e:
+        print(f"--db: não consegui criar a pasta de {args.db}: {e}", file=sys.stderr)
+        return 2
 
     if args.cmd == "dbt":
         from . import dbt_fluxo

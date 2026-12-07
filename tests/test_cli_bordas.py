@@ -22,6 +22,22 @@ def test_db_que_e_pasta_devolve_2(cmd, tmp_path, capsys):
     assert "é uma pasta" in capsys.readouterr().err
 
 
+def test_db_dentro_de_arquivo_devolve_2_sem_traceback(tmp_path, capsys):
+    arquivo = tmp_path / "arquivo.txt"
+    arquivo.write_text("x", encoding="utf-8")
+    assert main(["rodar", "--linhas", "5", "--db", str(arquivo / "o.duckdb")]) == 2
+    assert "não consegui criar a pasta" in capsys.readouterr().err
+
+
+def test_db_em_pasta_inexistente_cria_a_pasta(tmp_path, monkeypatch):
+    from orquestra_pipeline import cli
+
+    monkeypatch.setattr(cli, "pipeline", lambda csv, db: {"ok": True})
+    db = tmp_path / "nova" / "sub" / "o.duckdb"
+    assert main(["rodar", "--linhas", "5", "--db", str(db)]) == 0
+    assert db.parent.is_dir()
+
+
 def test_falha_de_qualidade_vai_para_stderr_e_devolve_1(tmp_path, capsys, monkeypatch):
     from orquestra_pipeline import cli, etapas
 
