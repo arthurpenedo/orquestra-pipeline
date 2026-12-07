@@ -41,7 +41,7 @@ def main(argv: list[str] | None = None) -> int:
         try:
             print(json.dumps(dbt_fluxo.pipeline_dbt(args.csv, args.db)))
         except dbt_fluxo.DbtFalhou as e:
-            print(f"falhou: {e}")
+            print(f"falhou: {e}", file=sys.stderr)
             return 1
         return 0
 
@@ -50,7 +50,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         resultado = pipeline(str(csv), args.db)
     except etapas.QualidadeError as e:
-        print(f"falhou na qualidade: {e}")
+        print(f"falhou na qualidade: {e}", file=sys.stderr)
         return 1
     print(json.dumps(resultado, ensure_ascii=False, indent=2, default=str))
     return 0
