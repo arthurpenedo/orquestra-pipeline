@@ -20,7 +20,7 @@ Um pipeline que roda "na mão" não diz qual etapa falhou, não tenta de novo e 
 | ouro | 0,055 s |
 | qualidade | 0,042 s |
 
-8 testes passando (5 das etapas, 3 do fluxo e da CLI; a suíte leva cerca de 65 s por causa do servidor temporário do Prefect).
+24 testes passando (6 das etapas, 3 do fluxo, 7 do fluxo com dbt e 8 das bordas da CLI; a suíte leva cerca de 90 s por causa do servidor temporário do Prefect).
 
 ## Como rodar
 ```
@@ -35,7 +35,7 @@ pip install -e ../pipeline-consumidor
 python -m orquestra_pipeline dbt --csv ../pipeline-consumidor/dados/amostra_sintetica.csv
 python -m orquestra_pipeline dbt --csv <csv> --agendar "0 6 * * *"   # serve o fluxo todo dia às 6h (Ctrl+C para parar)
 ```
-O `dbt build` é uma tarefa com 1 retry; se algum teste do dbt falhar, o fluxo falha. 13 testes, sem rede (o dbt e o `serve` são simulados nos testes).
+O `dbt build` é uma tarefa com 1 retry; se algum teste do dbt falhar, o fluxo falha. 7 testes (`tests/test_dbt_fluxo.py`), sem rede (o dbt e o `serve` são simulados nos testes).
 
 ## Limites honestos
 - O agendamento (`flow.serve`) mantém um processo aberto; não há deploy em servidor. O `serve` e o dbt real não foram executados na rotina (testes usam simulação).
