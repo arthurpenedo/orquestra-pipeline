@@ -23,6 +23,8 @@ Um pipeline que roda "na mão" não diz qual etapa falhou, não tenta de novo e 
 24 testes passando (6 das etapas, 3 do fluxo, 7 do fluxo com dbt e 8 das bordas da CLI; a suíte leva cerca de 90 s por causa do servidor temporário do Prefect).
 
 ## Como rodar
+
+Para ver a versão instalada: `orquestra-pipeline --version`.
 ```
 pip install -e ".[dev]"
 python -m orquestra_pipeline rodar --linhas 5000
