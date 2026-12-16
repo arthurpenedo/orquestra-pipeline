@@ -6,12 +6,13 @@ import sys
 import tempfile
 from pathlib import Path
 
-from . import etapas
+from . import __version__, etapas
 from .fluxo import pipeline
 
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="orquestra-pipeline")
+    p.add_argument("--version", action="version", version=f"orquestra-pipeline {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("rodar", help="gera dados sintéticos e roda o fluxo")
     r.add_argument("--linhas", type=int, default=500)
